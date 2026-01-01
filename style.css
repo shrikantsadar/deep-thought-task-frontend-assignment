@@ -1,0 +1,186 @@
+/* 
+   RESET
+ */
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f5f6fa;
+}
+
+/* 
+   HEADER
+ */
+.topbar {
+  height: 56px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 
+   JOURNEY BOARD (FIGMA STYLE)
+ */
+.journey {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  width: 260px;
+  height: calc(100vh - 56px);
+  background: #fff;
+  border-right: 1px solid #ddd;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.15);
+
+  /* Keep ~40px visible */
+  transform: translateX(-220px);
+  transition: transform 0.3s ease;
+
+  z-index: 1000;
+}
+
+.journey.open {
+  transform: translateX(0);
+}
+
+/* 
+   JOURNEY HEAD */
+.journey-header {
+  background: #000;
+  color: #fff;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Arrow button */
+.journey-arrow {
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   JOURNEY LIST
+========================= */
+.journey ul {
+  padding: 16px;
+  margin: 0;
+}
+
+.journey li {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* 
+   MAIN CONTENT
+   (KEY FIX – NO GAP)
+ */
+.main {
+  padding: 20px;
+  margin-left: 40px; /* EXACT visible part of Journey Board */
+}
+
+/* 
+   PROJECT INFO
+ */
+.project-info {
+  background: #eef3ff;
+  padding: 20px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.project-info h2 {
+  color: #2563eb;
+}
+
+/* 
+   ASSETS GRID
+ */
+.assets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* 
+   ASSET CARD
+ */
+.asset {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+  /* CRITICAL FIX */
+  overflow: visible;
+}
+
+.asset-header {
+  background: #000;
+  color: #fff;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 8px 8px 0 0;
+}
+
+.arrow {
+  cursor: pointer;
+}
+
+/* 
+   ASSET BODY
+ */
+.asset-body {
+  padding: 12px;
+  overflow: visible;
+}
+
+.asset-desc {
+  display: none;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* 
+   VIDEO
+ */
+iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  border: none;
+}
+
+/* 
+   INPUTS
+ */
+input,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+}
